@@ -437,6 +437,26 @@ a.role-org:hover { color: var(--volt); }
 .footer-links a { transition: color .2s; }
 .footer-links a:hover { color: var(--text-strong); }
 
+
+/* ── Abstract accent lines ─────────────── */
+.lines, .card > .lines {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+}
+.lines svg { display: block; width: 100%; height: 100%; }
+.lines path {
+  fill: none; stroke-width: 1; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.6s var(--ease);
+}
+.lines.drawn path { stroke-dashoffset: 0; }
+.lines-g { animation: drift 16s ease-in-out infinite alternate; transform-box: view-box; transform-origin: center; }
+@keyframes drift { to { transform: translate(-28px, 16px) rotate(-1.2deg); } }
+.hero .lines { opacity: .6; }
+.page-head .lines { opacity: .6; }
+.cta .lines { opacity: .4; mask-image: none; -webkit-mask-image: none; }
+
 /* ── Reveal ────────────────────────────── */
 .reveal { opacity: 0; transform: translateY(18px); filter: blur(6px); transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease); }
 .reveal.visible { opacity: 1; transform: none; filter: none; }
@@ -497,4 +517,5 @@ a.role-org:hover { color: var(--volt); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; filter: none; }
+  .lines path { stroke-dashoffset: 0; }
 }

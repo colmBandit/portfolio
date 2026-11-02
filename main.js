@@ -187,5 +187,55 @@ const ARROW_UR = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" str
   }, { threshold: 0.3 }).observe(document.querySelector('.terminal'));
 })();
 
+// ── Abstract accent lines ────────────────────────────────
+(function initLines() {
+  const hosts = document.querySelectorAll('[data-lines]');
+  if (!hosts.length) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  // Each preset is a fan of cubic curves: start, two control points, end (1440×800 space)
+  const PRESETS = {
+    hero: { from: [-120, 430], c1: [520, 900], c2: [1180, 660], to: [1600, -40], count: 22, spread: 260 },
+    head: { from: [380, 700],  c1: [820, 760], c2: [1100, 80],  to: [1560, 120], count: 18, spread: 240 },
+    cta:  { from: [-80, 640],  c1: [420, 200], c2: [1000, 760], to: [1520, 260], count: 16, spread: 220 },
+  };
+  hosts.forEach((host, n) => {
+    const p = PRESETS[host.dataset.lines];
+    if (!p) return;
+    const id = `lines-grad-${n}`;
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 1440 800');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0">
+          <stop offset="0"   stop-color="#4C93FF" stop-opacity="0"/>
+          <stop offset=".22" stop-color="#4C93FF" stop-opacity=".7"/>
+          <stop offset=".5"  stop-color="#D4FF24" stop-opacity="1"/>
+          <stop offset=".8"  stop-color="#D4FF24" stop-opacity=".55"/>
+          <stop offset="1"   stop-color="#D4FF24" stop-opacity="0"/>
+        </linearGradient>
+      </defs>`;
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'lines-g');
+    for (let i = 0; i < p.count; i++) {
+      const t = i / (p.count - 1);
+      const o = (t - 0.5) * p.spread;
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d',
+        `M${p.from[0]} ${p.from[1] + o} C${p.c1[0]} ${p.c1[1] + o * 1.8} ${p.c2[0]} ${p.c2[1] - o * 1.1} ${p.to[0]} ${p.to[1] + o * 0.5}`);
+      path.setAttribute('pathLength', '1');
+      path.setAttribute('stroke', `url(#${id})`);
+      path.style.opacity = (0.22 + 0.7 * (1 - Math.abs(t - 0.5) * 2)).toFixed(2);
+      path.style.transitionDelay = `${i * 50}ms`;
+      g.appendChild(path);
+    }
+    svg.appendChild(g);
+    host.appendChild(svg);
+    new IntersectionObserver(([e], o) => {
+      if (e.isIntersecting) { requestAnimationFrame(() => host.classList.add('drawn')); o.disconnect(); }
+    }).observe(host);
+  });
+})();
+
 // ── Footer year ──────────────────────────────────────────
 document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
