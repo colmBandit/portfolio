@@ -1,217 +1,196 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Experience — Malcolm Mmari</title>
+  <meta name="description" content="Roles, responsibilities, and the stack behind them — Malcolm Mmari." />
+  <meta name="theme-color" content="#050B16" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-dot" id="cursor-dot"></div>
+  <header class="nav" id="nav">
+    <a class="logo" href="index.html" aria-label="Malcolm Mmari — home">MM<i></i></a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="experience.html" aria-current="page">Experience</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="contact.html" class="nav-status"><span class="pulse"></span>Available for work</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+  </header>
 
-  <nav id="navbar">
-    <a class="nav-logo" href="index.html">MM<span>.</span></a>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="portfolio.html">Portfolio</a></li>
-      <li><a href="experience.html" class="nav-active">Experience</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <a href="contact.html" class="nav-cta">
-      <span>Available</span>
-      <span class="cta-dot"></span>
-    </a>
-  </nav>
-  <div class="nav-overlay" id="nav-overlay"></div>
+  <main>
+    <section class="page-hero">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="glow glow-blue" aria-hidden="true"></div>
+      <div class="container" style="position:relative">
+        <p class="eyebrow"><span class="tag">005</span><span class="rule"></span>Experience</p>
+        <h1 class="page-hero-title">Where I've<br /><span class="outline">Worked</span></h1>
+        <p class="page-hero-sub">Roles, responsibilities, and the stack behind them.</p>
+        <dl class="stats">
+          <div class="stat"><dt>Companies</dt><dd><b data-count="2">2</b></dd></div>
+          <div class="stat"><dt>Roles held</dt><dd><b data-count="3">3</b></dd></div>
+          <div class="stat"><dt>Brand founded</dt><dd><b data-count="1">1</b></dd></div>
+        </dl>
+      </div>
+    </section>
 
-  <!-- PAGE HERO -->
-  <div class="page-hero">
-    <div class="page-hero-bg-text" aria-hidden="true">XP</div>
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="timeline">
+
+          <article class="exp reveal">
+            <div class="exp-when">
+              <span class="exp-year">2025 —</span>
+              <span class="exp-type is-now">Founder</span>
+            </div>
+            <div>
+              <h3>Founder &amp; Lead Developer</h3>
+              <a href="https://www.instagram.com/malxtechnologies/" target="_blank" rel="noopener" class="exp-org">MalxTechnologies ↗</a>
+              <p>Technology brand focused on software development and digital solutions. Building products, taking client work, and growing a presence in the Nairobi tech space.</p>
+            </div>
+            <div class="exp-tags">
+              <span class="tech">Freelance</span>
+              <span class="tech">Products</span>
+              <span class="tech">Brand</span>
+            </div>
+          </article>
+
+          <article class="exp reveal">
+            <div class="exp-when">
+              <span class="exp-year">2025</span>
+              <span class="exp-type">Contract</span>
+            </div>
+            <div>
+              <h3>Project Technician &amp; Backend Engineer</h3>
+              <span class="exp-org">GGL Technologies</span>
+              <p>Contracted directly after internship to lead backend development — designed server-side architecture, built and maintained APIs, and took ownership of system reliability across the full backend stack.</p>
+            </div>
+            <div class="exp-tags">
+              <span class="tech">Python</span>
+              <span class="tech">Backend</span>
+              <span class="tech">APIs</span>
+            </div>
+          </article>
+
+          <article class="exp reveal">
+            <div class="exp-when">
+              <span class="exp-year">2025</span>
+              <span class="exp-type">Internship</span>
+            </div>
+            <div>
+              <h3>Software Developer Intern</h3>
+              <span class="exp-org">GGL Technologies</span>
+              <p>Built and shipped features across production web applications over 3 months. Secure coding, API work, and real team engineering — fast enough to earn a direct contract extension.</p>
+            </div>
+            <div class="exp-tags">
+              <span class="tech">Python</span>
+              <span class="tech">Web Dev</span>
+              <span class="tech">APIs</span>
+            </div>
+          </article>
+
+          <article class="exp reveal">
+            <div class="exp-when">
+              <span class="exp-year">2025</span>
+              <span class="exp-type">Volunteer</span>
+            </div>
+            <div>
+              <h3>Community Service</h3>
+              <span class="exp-org">Mji wa Huruma Dispensary</span>
+              <p>Operational support in a healthcare environment. Strengthened cross-functional teamwork and real-world problem solving under constraints.</p>
+            </div>
+            <div class="exp-tags">
+              <span class="tech">Operations</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section stack" id="stack" style="padding-top:0">
+      <div class="container reveal">
+        <p class="eyebrow"><span class="tag">006</span><span class="rule"></span>Stack</p>
+        <h2 class="sec-title" style="margin-top:1.5rem">What I<br /><em>work with</em></h2>
+      </div>
+
+      <div class="stack-rows reveal">
+        <div class="stack-row">
+          <div class="stack-track" data-marquee>
+            <div class="stack-group">
+              <span class="chip" data-cat="frontend">HTML</span>
+              <span class="chip" data-cat="frontend">CSS</span>
+              <span class="chip" data-cat="frontend">JavaScript</span>
+              <span class="chip" data-cat="frontend">React</span>
+              <span class="chip" data-cat="backend">Python</span>
+              <span class="chip" data-cat="backend">Node.js</span>
+              <span class="chip" data-cat="backend">REST APIs</span>
+              <span class="chip" data-cat="backend">SQL</span>
+              <span class="chip" data-cat="tools">Git</span>
+              <span class="chip" data-cat="tools">GitHub</span>
+              <span class="chip" data-cat="tools">VS Code</span>
+              <span class="chip" data-cat="tools">Linux</span>
+            </div>
+          </div>
+        </div>
+        <div class="stack-row rev">
+          <div class="stack-track" data-marquee>
+            <div class="stack-group">
+              <span class="chip" data-cat="practice">Secure Coding</span>
+              <span class="chip" data-cat="practice">Testing</span>
+              <span class="chip" data-cat="practice">Code Review</span>
+              <span class="chip" data-cat="practice">API Design</span>
+              <span class="chip" data-cat="interest">Embedded Systems</span>
+              <span class="chip" data-cat="interest">Hardware</span>
+              <span class="chip" data-cat="interest">IoT</span>
+              <span class="chip" data-cat="interest">Smart Devices</span>
+              <span class="chip" data-cat="frontend">TypeScript</span>
+              <span class="chip" data-cat="backend">PostgreSQL</span>
+              <span class="chip" data-cat="practice">Web Performance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="legend reveal">
+          <span><i data-cat="frontend"></i>Frontend</span>
+          <span><i data-cat="backend"></i>Backend</span>
+          <span><i data-cat="tools"></i>Tooling</span>
+          <span><i data-cat="practice"></i>Practices</span>
+          <span><i data-cat="interest"></i>Interests</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
     <div class="container">
-      <div class="section-eyebrow">
-        <span class="mono sec-num">005</span>
-        <span class="mono sec-tag">Experience</span>
-      </div>
-      <h1 class="page-hero-title">Where I've<br /><span class="char-reveal" style="color:var(--brg-light)">Worked</span></h1>
-      <p class="page-hero-sub">Roles, responsibilities, and the stack behind them.</p>
-      <div class="portfolio-stats">
-        <div class="pstat"><span class="pstat-num count-up" data-target="2">0</span><span class="pstat-label">Companies</span></div>
-        <div class="pstat"><span class="pstat-num count-up" data-target="3">0</span><span class="pstat-label">Roles held</span></div>
-        <div class="pstat"><span class="pstat-num count-up" data-target="1">0</span><span class="pstat-label">Brand founded</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="container">
-      <div class="exp-timeline-wrap">
-        <div class="exp-timeline-line"></div>
-        <div class="exp-list">
-
-        <div class="exp-row reveal">
-          <div class="exp-left">
-            <span class="exp-year mono">2025 —</span>
-            <span class="exp-type mono">Founder</span>
-          </div>
-          <div class="exp-main">
-            <h3>Founder &amp; Lead Developer</h3>
-            <div class="exp-org"><a href="https://www.instagram.com/malxtechnologies/" target="_blank" class="exp-org-link">MalxTechnologies ↗</a></div>
-            <p>Technology brand focused on software development and digital solutions. Building products, taking client work, and growing a presence in the Nairobi tech space.</p>
-          </div>
-          <div class="exp-skills">
-            <span class="tech">Freelance</span>
-            <span class="tech">Products</span>
-            <span class="tech">Brand</span>
-          </div>
+      <a href="contact.html" class="footer-cta">
+        <div>
+          <p class="eyebrow"><span class="tag">→</span>Hiring?</p>
+          <strong>Let's build<br />something.</strong>
         </div>
-
-        <div class="exp-row reveal">
-          <div class="exp-left">
-            <span class="exp-year mono">2025</span>
-            <span class="exp-type mono">Contract</span>
-          </div>
-          <div class="exp-main">
-            <h3>Project Technician &amp; Backend Engineer</h3>
-            <div class="exp-org">GGL Technologies</div>
-            <p>Contracted directly after internship to lead backend development — designed server-side architecture, built and maintained APIs, and took ownership of system reliability across the full backend stack.</p>
-          </div>
-          <div class="exp-skills">
-            <span class="tech">Python</span>
-            <span class="tech">Backend</span>
-            <span class="tech">APIs</span>
-          </div>
-        </div>
-
-        <div class="exp-row reveal">
-          <div class="exp-left">
-            <span class="exp-year mono">2025</span>
-            <span class="exp-type mono">Internship</span>
-          </div>
-          <div class="exp-main">
-            <h3>Software Developer Intern</h3>
-            <div class="exp-org">GGL Technologies</div>
-            <p>Built and shipped features across production web applications over 3 months. Secure coding, API work, and real team engineering — fast enough to earn a direct contract extension.</p>
-          </div>
-          <div class="exp-skills">
-            <span class="tech">Python</span>
-            <span class="tech">Web Dev</span>
-            <span class="tech">APIs</span>
-          </div>
-        </div>
-
-        <div class="exp-row reveal">
-          <div class="exp-left">
-            <span class="exp-year mono">2025</span>
-            <span class="exp-type mono">Volunteer</span>
-          </div>
-          <div class="exp-main">
-            <h3>Community Service</h3>
-            <div class="exp-org">Mji wa Huruma Dispensary</div>
-            <p>Operational support in a healthcare environment. Strengthened cross-functional teamwork and real-world problem solving under constraints.</p>
-          </div>
-          <div class="exp-skills">
-            <span class="tech">Operations</span>
-          </div>
-        </div>
-
-        </div>
+        <span class="footer-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="footer-bottom">
+        <span>Malcolm Mmari — Software Engineer</span>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://github.com/colmBandit" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+        <span>© <span data-year>2026</span> · Nairobi</span>
       </div>
     </div>
-  </section>
-
-  <!-- STACK -->
-  <section id="stack">
-    <div class="stack-header container reveal">
-      <div class="section-eyebrow">
-        <span class="mono sec-num">003</span>
-        <span class="mono sec-tag">Stack</span>
-      </div>
-      <h2 class="sec-title">What I<br /><em>work with</em></h2>
-    </div>
-    <div class="stack-marquee-wrap reveal">
-      <div class="stack-track track-left">
-        <div class="stack-track-inner">
-          <span class="s-chip" data-cat="frontend">HTML</span>
-          <span class="s-chip" data-cat="frontend">CSS</span>
-          <span class="s-chip" data-cat="frontend">JavaScript</span>
-          <span class="s-chip" data-cat="frontend">React</span>
-          <span class="s-chip" data-cat="backend">Python</span>
-          <span class="s-chip" data-cat="backend">Node.js</span>
-          <span class="s-chip" data-cat="backend">REST APIs</span>
-          <span class="s-chip" data-cat="backend">SQL</span>
-          <span class="s-chip" data-cat="tools">Git</span>
-          <span class="s-chip" data-cat="tools">GitHub</span>
-          <span class="s-chip" data-cat="tools">VS Code</span>
-          <span class="s-chip" data-cat="tools">Linux</span>
-          <span class="s-chip" data-cat="frontend">HTML</span>
-          <span class="s-chip" data-cat="frontend">CSS</span>
-          <span class="s-chip" data-cat="frontend">JavaScript</span>
-          <span class="s-chip" data-cat="frontend">React</span>
-          <span class="s-chip" data-cat="backend">Python</span>
-          <span class="s-chip" data-cat="backend">Node.js</span>
-          <span class="s-chip" data-cat="backend">REST APIs</span>
-          <span class="s-chip" data-cat="backend">SQL</span>
-          <span class="s-chip" data-cat="tools">Git</span>
-          <span class="s-chip" data-cat="tools">GitHub</span>
-          <span class="s-chip" data-cat="tools">VS Code</span>
-          <span class="s-chip" data-cat="tools">Linux</span>
-        </div>
-      </div>
-      <div class="stack-track track-right">
-        <div class="stack-track-inner">
-          <span class="s-chip" data-cat="practice">Secure Coding</span>
-          <span class="s-chip" data-cat="practice">Testing</span>
-          <span class="s-chip" data-cat="practice">Code Review</span>
-          <span class="s-chip" data-cat="practice">API Design</span>
-          <span class="s-chip" data-cat="interest">Embedded Systems</span>
-          <span class="s-chip" data-cat="interest">Hardware</span>
-          <span class="s-chip" data-cat="interest">IoT</span>
-          <span class="s-chip" data-cat="interest">Smart Devices</span>
-          <span class="s-chip" data-cat="frontend">TypeScript</span>
-          <span class="s-chip" data-cat="backend">PostgreSQL</span>
-          <span class="s-chip" data-cat="practice">Web Performance</span>
-          <span class="s-chip" data-cat="practice">Secure Coding</span>
-          <span class="s-chip" data-cat="practice">Testing</span>
-          <span class="s-chip" data-cat="practice">Code Review</span>
-          <span class="s-chip" data-cat="practice">API Design</span>
-          <span class="s-chip" data-cat="interest">Embedded Systems</span>
-          <span class="s-chip" data-cat="interest">Hardware</span>
-          <span class="s-chip" data-cat="interest">IoT</span>
-          <span class="s-chip" data-cat="interest">Smart Devices</span>
-          <span class="s-chip" data-cat="frontend">TypeScript</span>
-          <span class="s-chip" data-cat="backend">PostgreSQL</span>
-          <span class="s-chip" data-cat="practice">Web Performance</span>
-        </div>
-      </div>
-    </div>
-    <div class="container">
-      <div class="stack-legend reveal">
-        <span class="legend-item"><span class="legend-dot" data-cat="frontend"></span>Frontend</span>
-        <span class="legend-item"><span class="legend-dot" data-cat="backend"></span>Backend</span>
-        <span class="legend-item"><span class="legend-dot" data-cat="tools"></span>Tooling</span>
-        <span class="legend-item"><span class="legend-dot" data-cat="practice"></span>Practices</span>
-        <span class="legend-item"><span class="legend-dot" data-cat="interest"></span>Interests</span>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <span class="mono">Malcolm Mmari — Software Engineer</span>
-    <div class="footer-links">
-      <a href="index.html" class="mono">Home</a>
-      <a href="portfolio.html" class="mono">Portfolio</a>
-      <a href="contact.html" class="mono">Contact</a>
-    </div>
-    <span class="mono footer-right">© 2025 · Nairobi</span>
   </footer>
 
   <script src="main.js"></script>
