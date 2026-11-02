@@ -6,17 +6,13 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const escapeHTML = s => String(s).replace(/[&<>"']/g, c =>
   ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
 
-// ── Navbar scroll state + progress bar ───────────────────
-(function initScroll() {
-  const nav = document.getElementById('nav');
-  const bar = document.createElement('div');
-  bar.className = 'scroll-progress';
-  document.body.appendChild(bar);
-  const onScroll = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
-    if (nav) nav.classList.toggle('scrolled', window.scrollY > 40);
-  };
+const ARROW_UR = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg>';
+
+// ── Navbar scroll state ──────────────────────────────────
+(function initNav() {
+  const wrap = document.getElementById('nav-wrap');
+  if (!wrap) return;
+  const onScroll = () => wrap.classList.toggle('scrolled', window.scrollY > 24);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 })();
@@ -30,7 +26,6 @@ const escapeHTML = s => String(s).replace(/[&<>"']/g, c =>
     btn.setAttribute('aria-expanded', open);
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     links.classList.toggle('open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
   };
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
@@ -51,44 +46,45 @@ const escapeHTML = s => String(s).replace(/[&<>"']/g, c =>
   els.forEach(el => io.observe(el));
 })();
 
-// ── Hero spotlight follows the pointer ───────────────────
+// ── Card spotlight follows the pointer ───────────────────
 (function initSpotlight() {
-  const hero = document.querySelector('.hero');
-  if (!hero || reduceMotion) return;
-  hero.addEventListener('pointermove', e => {
-    const r = hero.getBoundingClientRect();
-    hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    hero.style.setProperty('--my', `${e.clientY - r.top}px`);
-  });
+  if (reduceMotion) return;
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest && e.target.closest('.card');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--x', `${e.clientX - r.left}px`);
+    card.style.setProperty('--y', `${e.clientY - r.top}px`);
+  }, { passive: true });
 })();
 
-// ── Marquees: duplicate content for a seamless loop ──────
-(function initMarquees() {
-  document.querySelectorAll('[data-marquee]').forEach(track => {
-    const group = track.firstElementChild;
-    if (!group) return;
-    const clone = group.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    track.appendChild(clone);
-  });
+// ── Nairobi local time ───────────────────────────────────
+(function initClock() {
+  const els = document.querySelectorAll('[data-clock]');
+  if (!els.length) return;
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Nairobi', hour: '2-digit', minute: '2-digit' });
+  const tick = () => { const t = fmt.format(new Date()); els.forEach(el => { el.textContent = t; }); };
+  tick();
+  setInterval(tick, 15000);
 })();
 
 // ── Animated stat counters ───────────────────────────────
 (function initCounters() {
+  if (reduceMotion) return;
   document.querySelectorAll('[data-count]').forEach(el => {
     const target = parseInt(el.dataset.count, 10);
-    if (reduceMotion) return;
     const io = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       io.disconnect();
       let start = 0;
       const step = t => {
         if (!start) start = t;
-        const p = Math.min((t - start) / 1300, 1);
+        const p = Math.min((t - start) / 1400, 1);
         el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
+      setTimeout(() => { el.textContent = target; }, 1600);
     }, { threshold: 0.5 });
     io.observe(el);
   });
@@ -96,42 +92,36 @@ const escapeHTML = s => String(s).replace(/[&<>"']/g, c =>
 
 // ── GitHub repos ─────────────────────────────────────────
 (function initGitHub() {
-  const grid = document.getElementById('gh-grid');
-  if (!grid) return;
+  const list = document.getElementById('repo-list');
+  if (!list) return;
   const LANG_COLORS = {
-    JavaScript:'#D4FF24', TypeScript:'#4D94FF', Python:'#0066FF',
-    HTML:'#F2F5FA', CSS:'#7D8AA3', default:'#4D94FF',
+    JavaScript:'#D4FF24', TypeScript:'#4C93FF', Python:'#0066FF',
+    HTML:'#EEF2F8', CSS:'#95A1B8', default:'#4C93FF',
   };
-  grid.innerHTML = '<div class="gh-skel"></div>'.repeat(3);
+  list.innerHTML = '<div class="repo-skel"></div>'.repeat(4);
 
   const empty = () => {
-    grid.innerHTML = `
-      <div class="gh-empty">
-        <div class="lock">[ ⌁ ]</div>
+    list.innerHTML = `
+      <div class="repo-empty">
         <h3>Most work is private</h3>
-        <p>Client and company code lives in private repos. Visit GitHub or reach out for a walkthrough.</p>
-        <a href="https://github.com/colmBandit" target="_blank" rel="noopener" class="btn btn-volt">View GitHub <span class="arr">→</span></a>
+        <p>Client and company code lives in private repositories. Happy to walk you through it.</p>
+        <a href="https://github.com/colmBandit" target="_blank" rel="noopener" class="btn btn-ghost">Visit GitHub</a>
       </div>`;
   };
 
-  fetch('https://api.github.com/users/colmBandit/repos?sort=updated&per_page=9')
+  fetch('https://api.github.com/users/colmBandit/repos?sort=updated&per_page=8')
     .then(res => { if (!res.ok) throw new Error(res.status); return res.json(); })
     .then(repos => {
       repos = repos.filter(r => !r.private);
       if (!repos.length) return empty();
-      grid.innerHTML = repos.map(r => {
+      list.innerHTML = repos.map(r => {
         const lc = LANG_COLORS[r.language] || LANG_COLORS.default;
         return `
-          <a href="${escapeHTML(r.html_url)}" target="_blank" rel="noopener" class="gh-card">
-            <div class="gh-card-top">
-              <span class="gh-card-name">${escapeHTML(r.name)}</span>
-              ${r.fork ? '<span class="gh-badge">fork</span>' : ''}
-            </div>
-            <p class="gh-card-desc">${escapeHTML(r.description || 'No description yet.')}</p>
-            <div class="gh-card-foot">
-              ${r.language ? `<span class="gh-lang"><i style="background:${lc}"></i>${escapeHTML(r.language)}</span>` : '<span></span>'}
-              <span class="gh-arrow">↗</span>
-            </div>
+          <a href="${escapeHTML(r.html_url)}" target="_blank" rel="noopener" class="repo">
+            <span class="repo-name">${escapeHTML(r.name)}${r.fork ? '<span class="repo-fork">fork</span>' : ''}</span>
+            <span class="repo-desc">${escapeHTML(r.description || '—')}</span>
+            <span class="repo-lang">${r.language ? `<i style="background:${lc}"></i>${escapeHTML(r.language)}` : ''}</span>
+            <span class="repo-arrow">${ARROW_UR}</span>
           </a>`;
       }).join('');
     })
@@ -168,12 +158,10 @@ const escapeHTML = s => String(s).replace(/[&<>"']/g, c =>
     span.innerHTML = html;
     out.appendChild(span);
   };
+  const echo = s => line(`<span class="t-prompt">&gt;&gt;&gt; </span><span class="t-in">${escapeHTML(s)}</span>`);
 
   if (reduceMotion) {
-    sequence.forEach(s => {
-      line(`<span class="t-prompt">&gt;&gt;&gt; </span><span class="t-in">${escapeHTML(s.in)}</span>`);
-      s.out.forEach(([t, c]) => line(escapeHTML(t), 't-out ' + c));
-    });
+    sequence.forEach(s => { echo(s.in); s.out.forEach(([t, c]) => line(escapeHTML(t), 't-out ' + c)); });
     return;
   }
 
@@ -182,11 +170,11 @@ const escapeHTML = s => String(s).replace(/[&<>"']/g, c =>
     const step = sequence[si];
     if (ci < step.in.length) {
       typed.textContent += step.in[ci++];
-      setTimeout(typeChar, 40 + Math.random() * 40);
+      setTimeout(typeChar, 38 + Math.random() * 40);
       return;
     }
     setTimeout(() => {
-      line(`<span class="t-prompt">&gt;&gt;&gt; </span><span class="t-in">${escapeHTML(step.in)}</span>`);
+      echo(step.in);
       step.out.forEach(([t, c]) => line(escapeHTML(t), 't-out ' + c));
       typed.textContent = ''; ci = 0; si++;
       if (si < sequence.length) setTimeout(typeChar, 500);
@@ -194,10 +182,9 @@ const escapeHTML = s => String(s).replace(/[&<>"']/g, c =>
     }, 350);
   };
 
-  const term = document.querySelector('.terminal');
   new IntersectionObserver(([e], o) => {
     if (e.isIntersecting) { setTimeout(typeChar, 400); o.disconnect(); }
-  }, { threshold: 0.3 }).observe(term);
+  }, { threshold: 0.3 }).observe(document.querySelector('.terminal'));
 })();
 
 // ── Footer year ──────────────────────────────────────────
