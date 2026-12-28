@@ -142,7 +142,7 @@ blockquote p { font: clamp(2rem, 2.9vw, 2.4rem)/1.12 Anton, Impact, sans-serif; 
   .climb { margin-top: 28px; }
   .climb li:nth-child(n) { min-height: 0; gap: 14px; padding: 22px; }
   .skills { grid-template-columns: 1fr 1fr; column-gap: 20px; }
-  .skills a { margin-right: 6px; font-size: .88rem; }
+  .skills a { margin-right: 5px; font-size: .88rem; } .skills a:last-child { margin: 0; }
   .back dl, .climb { grid-template-columns: minmax(0, 1fr); }
   .about, .duo, .contact { grid-template-columns: minmax(0, 1fr); }
   .duo section { padding: 52px 20px 52px 0; }
