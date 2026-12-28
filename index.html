@@ -1,231 +1,215 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Malcolm Mmari — Software Engineer</title>
-  <meta name="description" content="Malcolm Mmari — backend-focused software engineer in Nairobi, Kenya. Fast, reliable, security-aware web applications." />
-  <meta name="theme-color" content="#050B16" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Malcolm Mmari, backend engineer</title>
+  <meta name="description" content="Malcolm Mmari is a backend engineer in Nairobi. This site is built from the decisions behind the work: what was chosen, why, and what it cost." />
+  <meta name="theme-color" content="#0B0B0E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <div class="nav-wrap" id="nav-wrap">
-    <header class="nav">
-      <a class="brand" href="index.html"><span class="brand-mark">MM</span>Malcolm Mmari</a>
-      <nav class="nav-links" id="nav-links" aria-label="Primary">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="portfolio.html">Work</a>
-        <a href="experience.html">Experience</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-      <a href="contact.html" class="btn btn-primary btn-sm nav-cta">Let's talk</a>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
-    </header>
-  </div>
+<header class="nav band">
+  <a class="name" href="#top">Malcolm Mmari</a>
+  <nav aria-label="Primary">
+    <a href="#decisions">Decisions</a>
+    <a href="#work">Work</a>
+    <a href="#path">Path</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="aurora" aria-hidden="true"></div>
-      <div class="lines" data-lines="hero" aria-hidden="true"></div>
-      <div class="container" style="position:relative">
-        <div class="hero-grid">
-          <div class="reveal">
-            <a href="contact.html" class="badge"><span class="badge-dot"></span>Available for new projects</a>
-            <h1 class="h-display">Software engineer building <em>reliable</em> systems for the web.</h1>
-            <p class="lede">Backend-focused, security-aware, and shipped with intent — I design APIs and web applications that hold up in production.</p>
-            <div class="btn-row">
-              <a href="portfolio.html" class="btn btn-primary">View selected work
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-              </a>
-              <a href="contact.html" class="btn btn-ghost">Get in touch</a>
-            </div>
-            <div class="hero-meta">
-              <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M8 14s5-4.2 5-8A5 5 0 0 0 3 6c0 3.8 5 8 5 8z"/><circle cx="8" cy="6" r="1.8"/></svg>Nairobi, Kenya · Remote</span>
-              <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5"/></svg>Python · APIs · Web</span>
-            </div>
-          </div>
-
-          <figure class="portrait reveal" data-delay="120">
-            <img src="images/main.png" alt="Black-and-white portrait of Malcolm Mmari" fetchpriority="high" />
-            <figcaption class="portrait-chip">
-              <div><b>Malcolm Mmari</b><span>Software Engineer</span></div>
-              <div class="clock"><span data-clock>--:--</span><br />Nairobi</div>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="stats reveal">
-          <div class="stat"><div class="stat-num"><span data-count="2">2</span><sup>+</sup></div><div class="stat-label">Years writing code</div></div>
-          <div class="stat"><div class="stat-num"><span data-count="5">5</span><sup>+</sup></div><div class="stat-label">Projects shipped</div></div>
-          <div class="stat"><div class="stat-num"><span data-count="2">2</span></div><div class="stat-label">Roles at GGL Technologies</div></div>
-          <div class="stat"><div class="stat-num"><span data-count="1">1</span></div><div class="stat-label">Brand founded</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="label"><i></i>About</span>
-            <h2 class="h-section">Crafting code that <em>actually</em> ships.</h2>
-          </div>
-        </div>
-
-        <div class="bento">
-          <article class="card b-intro reveal">
-            <span class="label">Profile</span>
-            <p class="big">I'm a software developer with a genuine obsession for how systems are built — from backend APIs and web applications to the hardware they ultimately run on.</p>
-            <p>I write code that is purposeful, secure, and built to last. Contracted twice by the same company after my internship — that's the kind of work I do. The kind that gets you called back.</p>
-            <p>Beyond code, I founded <strong>MalxTechnologies</strong>, completed aviation ground school, and I'm working toward smart device manufacturing. I think at the system level.</p>
-            <a href="experience.html" class="link-arrow">Read my experience <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
-          </article>
-
-          <figure class="card b-photo reveal" data-delay="80">
-            <img src="images/bio.JPG" alt="Headshot of Malcolm Mmari" loading="lazy" />
-            <figcaption><b>Malcolm Mmari</b><span>Backend &amp; Web Engineer</span></figcaption>
-          </figure>
-
-          <article class="card b-third reveal">
-            <span class="label">Currently</span>
-            <h3 class="mini-title">Founder &amp; Lead Developer</h3>
-            <p>Building products and client work at MalxTechnologies.</p>
-            <span class="status">Open to roles &amp; contracts</span>
-          </article>
-
-          <article class="card b-third reveal" data-delay="80">
-            <span class="label">Local time</span>
-            <div class="big-clock" data-clock>--:--</div>
-            <p>Nairobi, Kenya · UTC+3<br />Comfortable working across time zones.</p>
-          </article>
-
-          <article class="card b-third reveal" data-delay="160">
-            <span class="label">Focus areas</span>
-            <div class="chips">
-              <span class="chip">Backend Eng.</span>
-              <span class="chip">API Design</span>
-              <span class="chip">Python</span>
-              <span class="chip">Web Dev</span>
-              <span class="chip">Secure Coding</span>
-              <span class="chip">Hardware</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- CAPABILITIES -->
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="label"><i></i>Capabilities</span>
-            <h2 class="h-section">Built for <em>production</em>.</h2>
-          </div>
-          <p>From the database to the browser — systems that hold up when real users show up.</p>
-        </div>
-
-        <div class="caps reveal">
-          <div class="cap">
-            <span class="cap-num">01</span>
-            <h3>Backend &amp; APIs</h3>
-            <p>Server-side architecture, REST APIs and data layers — designed for reliability and owned end to end.</p>
-            <div class="chips"><span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">SQL</span></div>
-          </div>
-          <div class="cap">
-            <span class="cap-num">02</span>
-            <h3>Web applications</h3>
-            <p>Fast, responsive front ends wired to solid back ends. Features shipped to production, not left in a branch.</p>
-            <div class="chips"><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">HTML/CSS</span></div>
-          </div>
-          <div class="cap">
-            <span class="cap-num">03</span>
-            <h3>Secure by default</h3>
-            <p>Secure coding, recon-informed thinking and code review — understanding how apps leak data so mine don't.</p>
-            <div class="chips"><span class="chip">Web Security</span><span class="chip">Code Review</span><span class="chip">Testing</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FEATURED -->
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="label"><i></i>Selected work</span>
-            <h2 class="h-section">Recent <em>projects</em>.</h2>
-          </div>
-          <a href="portfolio.html" class="link-arrow">View all work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
-        </div>
-
-        <article class="card featured reveal">
-          <div class="featured-copy">
-            <span class="tag"><i></i>Featured · 2025</span>
-            <h3>Web Recon &amp; Security Lab</h3>
-            <p>Deep-dive into web environments using DevTools, source inspection, and URL analysis — understanding how applications expose data, and how to engineer software that doesn't.</p>
-            <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML/CSS</span><span class="chip">DevTools</span><span class="chip">Web Security</span></div>
-            <a href="https://drive.google.com/file/d/1qv38bHsg9Dz_xiLy28-eRC_M5OqNFDA2/view" target="_blank" rel="noopener" class="btn btn-ghost">Read the write-up
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11L11 5M6 5h5v5"/></svg>
-            </a>
-          </div>
-          <div class="featured-visual" aria-hidden="true">
-            <div class="code-window">
-              <div class="code-bar"><i></i><i></i><i></i><span>recon.py</span></div>
-<div class="code-body"><span class="c-comment"># recon session</span>
-<span class="c-kw">import</span> recon
-
-target  = <span class="c-str">"web-env"</span>
-headers = recon.<span class="c-fn">scan_headers</span>(target)
-source  = recon.<span class="c-fn">inspect_source</span>(target)
-
-<span class="c-kw">for</span> p <span class="c-kw">in</span> [<span class="c-str">"/admin"</span>, <span class="c-str">"/api"</span>, <span class="c-str">"/env"</span>]:
-    recon.<span class="c-fn">probe</span>(target + p)
-
-<span class="c-comment"># flag acquired ✓</span>
-<span class="c-cursor">▍</span></div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        <div class="card cta reveal">
-          <div class="lines" data-lines="cta" aria-hidden="true"></div>
-          <span class="label"><i></i>Next step</span>
-          <h2>Have something in mind? <em>Let's build it.</em></h2>
-          <p>Open to junior roles, contracts, and collaborative projects. I reply to every message.</p>
-          <div class="btn-row">
-            <a href="mailto:malcolmhnr@gmail.com" class="btn btn-primary">malcolmhnr@gmail.com</a>
-            <a href="contact.html" class="btn btn-ghost">All contact options</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-row">
-      <span>© <span data-year>2026</span> Malcolm Mmari · Nairobi</span>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="portfolio.html">Work</a>
-        <a href="experience.html">Experience</a>
-        <a href="contact.html">Contact</a>
-        <a href="https://github.com/colmBandit" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/malcolm-mmari-7346032a9/" target="_blank" rel="noopener">LinkedIn</a>
-      </nav>
+<main id="main">
+  <section class="hero band" id="top">
+    <img src="images/portrait.jpg" width="1000" height="1500" alt="Black-and-white portrait of Malcolm Mmari, half his face in shadow" fetchpriority="high" />
+    <div>
+      <h1>I write down why.</h1>
+      <p class="lede">I'm Malcolm, a backend engineer in Nairobi. When I make a real choice in a project, I record what I chose, why, what it costs, and what would change my mind.</p>
+      <p>This site is made from those records.</p>
+      <p class="row"><a class="btn" href="#decisions">Read the decisions</a> <a class="plain" href="#contact">Get in touch</a></p>
     </div>
-  </footer>
+  </section>
 
-  <script src="main.js"></script>
+  <section class="log band light" id="decisions">
+    <div class="head">
+      <h2>Seven choices, and what they cost</h2>
+      <p>All from two products I'm building: Filtern, which controls documents for teams, and Kubali, which helps freelancers agree on contracts.</p>
+    </div>
+
+    <details name="log" open>
+      <summary><span>The AI only suggests</span><small>Kubali</small></summary>
+      <dl>
+        <div><dt>Why</dt><dd>A wrong edit in a contract costs money. The owner must see and choose every change.</dd></div>
+        <div><dt>What it costs</dt><dd>More clicks, and no “accept all” button.</dd></div>
+        <div><dt>What would change it</dt><dd>Nothing. This is one of the rules that never change.</dd></div>
+      </dl>
+    </details>
+    <details name="log">
+      <summary><span>Nobody approves their own work, not even the owner</span><small>Filtern</small></summary>
+      <dl>
+        <div><dt>Why</dt><dd>An approval means someone other than the author checked. A warning on the screen can be clicked through, and a rule on the screen can be skipped by calling the API. So the rule lives in the backend.</dd></div>
+        <div><dt>What it costs</dt><dd>A second person, every time. To keep it light, that person can approve and publish in one click.</dd></div>
+        <div><dt>What would change it</dt><dd>Nothing. Emergency access lets an administrator reach a document, never sign it off.</dd></div>
+      </dl>
+    </details>
+    <details name="log">
+      <summary><span>Someone else's document is “not found”, never “forbidden”</span><small>Filtern</small></summary>
+      <dl>
+        <div><dt>Why</dt><dd>“Forbidden” says the thing exists. A guessed ID would then confirm that another company's data is there.</dd></div>
+        <div><dt>How I know it holds</dt><dd>Tests compare the two answers, a hidden document and one that never existed, byte for byte.</dd></div>
+        <div><dt>Where it stops</dt><dd>Inside your own organization you still get a clear “you need this permission”.</dd></div>
+      </dl>
+    </details>
+    <details name="log">
+      <summary><span>Kubali never touches the money</span><small>Kubali</small></summary>
+      <dl>
+        <div><dt>Why</dt><dd>Holding money brings licensing, risk and other people's trust. A licensed company already does it.</dd></div>
+        <div><dt>What it costs</dt><dd>Kubali depends on that company's fees, limits and approval.</dd></div>
+        <div><dt>What would change it</dt><dd>Nothing for the rule. A new payment law could still change what's needed around it.</dd></div>
+      </dl>
+    </details>
+    <details name="log">
+      <summary><span>No queue until something needs one</span><small>Kubali</small></summary>
+      <dl>
+        <div><dt>Why</dt><dd>The target is an answer in 30 seconds, and the host allows 300. The owner can simply wait.</dd></div>
+        <div><dt>What it costs</dt><dd>If the server stops halfway, that attempt is lost. The browser still has what was typed.</dd></div>
+        <div><dt>What would change it</dt><dd>Answers that often take longer than 30 seconds.</dd></div>
+      </dl>
+    </details>
+    <details name="log">
+      <summary><span>As few packages as possible</span><small>Kubali</small></summary>
+      <dl>
+        <div><dt>Why</dt><dd>Less to learn, less to update, and less to send to the browser.</dd></div>
+        <div><dt>What it costs</dt><dd>A few things are written by hand.</dd></div>
+        <div><dt>What would change it</dt><dd>A part that takes days to write, when a small, well-kept package already does it.</dd></div>
+      </dl>
+    </details>
+    <details name="log">
+      <summary><span>Rebuild a working app in tools I'd never used</span><small>Filtern</small></summary>
+      <dl>
+        <div><dt>Why</dt><dd>The Express and SvelteKit version had taught me what it could. I wanted to learn a stack with firm opinions, so I moved to NestJS and Angular.</dd></div>
+        <div><dt>What it costs</dt><dd>More boilerplate and a slower start. I accepted that, because the structure was the point.</dd></div>
+        <div><dt>How I kept it safe</dt><dd>Same repository, same API, backend first. The old version stays tagged.</dd></div>
+      </dl>
+    </details>
+  </section>
+
+  <section class="demo band" id="try">
+    <div class="head">
+      <h2>One small change, 110% of the price</h2>
+      <p>A client asks for a bigger deposit. You change that line and miss the other one. Kubali exists because of this mistake. Move the deposit and try to approve it.</p>
+    </div>
+    <div class="kubali">
+      <div class="paper">
+        <p><b>Price</b>The full price is KSh 200,000.</p>
+        <p><b>Deposit</b>The client pays a deposit of <mark id="dep-text"></mark> before work starts.</p>
+        <p><b>Final payment</b>The remaining <mark id="fin-text"></mark> is due on delivery.</p>
+      </div>
+      <div class="controls">
+        <label for="dep">Deposit <output id="dep-out" for="dep"></output></label>
+        <input id="dep" type="range" min="10" max="90" step="5" value="50" />
+        <div class="bar" aria-hidden="true"><i id="bar-dep"></i><i id="bar-fin"></i><span></span></div>
+        <p class="limit" aria-hidden="true">Agreed price</p>
+        <p id="verdict" aria-live="polite"></p>
+        <div class="row">
+          <button id="use" type="button"></button>
+          <button id="approve" type="button">Approve this version</button>
+        </div>
+        <p id="stamp" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="note">A small copy of the idea, with a sample contract. The rule is the real one: AI may suggest the wording, but code checks the sums, and an approval belongs to one exact text.</p>
+  </section>
+
+  <section class="wrong band light" id="wrong">
+    <div class="head">
+      <h2>Where I got it wrong</h2>
+      <p>I add the correction and leave the old entry where it was. The reasoning is worth more with the mistake attached.</p>
+    </div>
+    <ol>
+      <li><del>The app's address, typed into the code</del>
+        <div><h3>Every setting lives outside the code</h3><p>SkyLog had its local address written into five files, so it could only ever talk to my own machine. I fixed that, and Filtern was built with nothing hardcoded.</p></div></li>
+      <li><del>Turning off a share link deletes it</del>
+        <div><h3>Turning off a link keeps the record</h3><p>Deleting it lost the history: a manager couldn't see what had been shared and stopped. Now the link stays, marked with when and by whom, and refuses to open.</p></div></li>
+      <li><del>A guest's account expires</del>
+        <div><h3>A guest's membership expires</h3><p>When the date passed, guests couldn't sign in at all, not even to their own private space. The date was on the wrong thing.</p></div></li>
+      <li><del>Darken the orange until it's readable</del>
+        <div><h3>Use the orange where it works at full strength</h3><p>Each darker shade passed the contrast check and none of them looked like the orange. So I changed where it goes and left the colour alone. This site follows the same rule.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="work" id="work">
+    <article class="filtern band">
+      <div>
+        <img src="images/filtern.svg" width="580" height="150" alt="Filtern" />
+        <h2>Every change is a new version, and nothing is overwritten</h2>
+        <p>Document control for teams: review before a document counts, sharing with people outside, a record of every action, and walls between organizations. AI features are optional and off by default.</p>
+        <p class="stack">NestJS, PostgreSQL, Prisma, Angular, Cloudflare R2</p>
+        <p class="state">Built and tested. Getting ready to launch.</p>
+      </div>
+      <ul class="versions" aria-label="Example of a document's history">
+        <li><b>Version 3</b><span>Approved by someone else</span></li>
+        <li><b>Version 2</b><span>Sent back: “wrong date in 4.2”</span></li>
+        <li><b>Version 1</b><span>Uploaded</span></li>
+      </ul>
+      <dl class="facts">
+        <div><dt>250+</dt><dd>entries in its decision log</dd></div>
+        <div><dt>431</dt><dd>end-to-end tests, run against a real database</dd></div>
+        <div><dt>60 s</dt><dd>before a download link expires</dd></div>
+      </dl>
+    </article>
+
+    <article class="kub band">
+      <img src="images/kubali.svg" width="108" height="104" alt="" />
+      <div>
+        <h2>Kubali</h2>
+        <p>Swahili for “accept” or “agree”. It helps freelancers and small agencies in Kenya agree on a contract, then get paid what it says.</p>
+        <p>The requirements, screens and core rules are done. Before I build any of the screens, ten interviews in January test whether the problem is real. If fewer than six people have had it, the idea changes.</p>
+        <p class="stack">TypeScript, Next.js, PostgreSQL</p>
+      </div>
+    </article>
+
+    <div class="more band">
+      <h2>Also built</h2>
+      <ul>
+        <li><h3><a href="https://github.com/colmBandit/Skylog">SkyLog</a></h3><p>A flight logbook for pilots. It works out whether you're still current from your logged landings, and exports to PDF.</p></li>
+        <li><h3><a href="https://github.com/colmBandit/InApply">InApply</a></h3><p>Reads a CV, finds the skills in it and matches them to jobs, using rules rather than a trained model.</p></li>
+        <li><h3>Tribe &amp; Trails Safaris</h3><p>A full website for a safari operator in Arusha, with Kilimanjaro routes and quotes over WhatsApp.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="path band light" id="path">
+    <img src="images/headshot.jpg" width="720" height="686" alt="Malcolm Mmari" />
+    <div>
+      <h2>An internship that turned into a job</h2>
+      <ol>
+        <li><span>Oct 2025 to now</span><div><h3>Backend developer, GGL Technologies</h3><p>Registration, login and password recovery, and one system that sends SMS, email, push and in-app notifications. I wrote the documentation other teams work from.</p></div></li>
+        <li><span>2025 to now</span><div><h3>Founder, Mal-X Technologies</h3><p>My software studio in Nairobi. Client work and our own products.</p></div></li>
+        <li><span>May to Aug 2025</span><div><h3>Software developer intern, GGL Technologies</h3><p>Worked on Fix It, a marketplace that connects people with home-service providers.</p></div></li>
+        <li><span>Jan to Apr 2025</span><div><h3>Volunteer, Mji wa Huruma Dispensary</h3><p>Registered patients and ran the front desk.</p></div></li>
+        <li><span>2019 to 2025</span><div><h3>BSc Applied Computer Technology, USIU-Africa</h3></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact band" id="contact">
+    <h2>Have a problem worth writing down?</h2>
+    <p>I'm open to backend roles, contracts and projects, in Nairobi or remote. It's <time data-clock>daytime</time> here, and I reply to every message.</p>
+    <p class="row"><a class="ink" href="mailto:malcolmhnr@gmail.com">malcolmhnr@gmail.com</a></p>
+    <ul>
+      <li><a href="https://wa.me/254710628802">WhatsApp</a></li>
+      <li><a href="https://github.com/colmBandit">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/malcolm-mmari-7346032a9/">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/malxtechnologies/">Instagram</a></li>
+    </ul>
+  </section>
+</main>
+<script src="main.js"></script>
 </body>
 </html>
