@@ -107,7 +107,7 @@ ol li:not(:last-child)::before { content: ''; position: absolute; left: 21px; to
 ol i { flex: none; display: grid; place-items: center; width: 43px; height: 43px; border: 1px solid #A98548; border-radius: 50%; }
 blockquote { background: radial-gradient(circle at 85% 20%, #A3142B66, #0000 55%), linear-gradient(165deg, #7A1022, #2A070E); padding: 56px 32px; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
 blockquote::before { content: '“'; font: 7rem/.8 Anton, Impact, sans-serif; height: .45em; color: var(--gold); }
-blockquote p { font: 2.4rem/1.12 Anton, Impact, sans-serif; text-transform: uppercase; color: var(--white) !important; }
+blockquote p { font: clamp(2rem, 2.9vw, 2.4rem)/1.12 Anton, Impact, sans-serif; text-transform: uppercase; color: var(--white) !important; }
 
 .contact { padding: 88px var(--edge); display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px 48px; align-items: center; }
 .contact h2 { font-size: clamp(3rem, 6.4vw, 5.6rem); margin: 6px 0 16px; }
