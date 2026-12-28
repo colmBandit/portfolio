@@ -140,6 +140,11 @@ blockquote p { font: clamp(2rem, 2.9vw, 2.4rem)/1.12 Anton, Impact, sans-serif; 
 .try button span { font-weight: 400; color: #C9B4B7; }
 .try button:hover, .try button[aria-pressed=true] { border-color: var(--gold); background: #3A0F19; }
 .try output { display: block; min-height: 4.8em; margin-top: 20px; } .try output strong { display: block; font-size: 1.15rem; }
+.try .turn { display: inline-flex; width: auto; margin: 0; background: var(--wine); border-color: var(--wine); }
+.terms { font-size: 1.2rem; line-height: 1.75; } .terms .new { background: var(--wine); padding: 2px 7px; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.try .acts { margin-top: 16px; }
+.try label { display: flex; justify-content: space-between; margin-top: 24px; font-weight: 600; }
+.try input { width: 100%; height: 44px; accent-color: var(--gold); cursor: pointer; }
 .no strong { color: #F07A8A; } .yes strong { color: var(--gold); }
 .where { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; padding: 88px var(--edge) 24px; }
 .where li { padding: 10px 0; border-top: 1px solid var(--line); }
