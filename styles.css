@@ -1,6 +1,7 @@
-/* Black, white and one loud orange, never tinted.
+/* Low light: near-black, with the orange burning down into it.
+   Full-strength orange is kept for buttons, numbers and pen notes.
    Anton shouts, Schibsted Grotesk explains, Caveat is the pen in the margin. */
-:root { color-scheme: dark; --black: #0B0B0E; --white: #F4F4F2; --soft: #B5B7BD; --line: #34343B; --orange: #FF4D00; --edge: max(20px, calc((100vw - 1240px) / 2)); }
+:root { color-scheme: dark; --black: #070708; --white: #ECEAE7; --soft: #A3A2A5; --line: #26252A; --orange: #FF4D00; --edge: max(20px, calc((100vw - 1240px) / 2)); }
 * { box-sizing: border-box; min-width: 0; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { background: var(--black); color: var(--white); font: 17px/1.5 'Schibsted Grotesk', system-ui, sans-serif; overflow-x: clip; }
@@ -17,9 +18,11 @@ a { color: inherit; text-underline-offset: .2em; }
 
 .hero { position: relative; height: min(100svh, 880px); min-height: 640px; overflow: hidden; }
 .giant { position: absolute; left: 1.5vw; top: 84px; width: 97vw; height: 50%; overflow: visible; transform: translateX(calc(var(--drift, 0) * -28px)); transition: transform .25s ease-out; }
-.giant text { font-family: Anton, Impact, sans-serif; font-size: 200px; fill: var(--orange); }
-.me { position: absolute; left: 50%; bottom: 0; height: 88%; width: auto; max-width: none; transform: translateX(-50%); -webkit-mask: linear-gradient(90deg, #0000, #000 9%); mask: linear-gradient(90deg, #0000, #000 9%); }
-.hero::after { content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(#0B0B0E00, var(--black)); }
+.giant text { font-family: Anton, Impact, sans-serif; font-size: 200px; fill: url(#ember); }
+.me { position: absolute; left: 50%; bottom: 0; height: 88%; width: auto; max-width: none; transform: translateX(-50%); filter: brightness(.74) contrast(1.14) saturate(.9); -webkit-mask: linear-gradient(90deg, #0000, #000 9%); mask: linear-gradient(90deg, #0000, #000 9%); }
+.hero::after { content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(#07070800, var(--black) 88%); }
+/* Light falls on the face and dies towards the edges */
+.hero::before { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: radial-gradient(ellipse 58% 75% at 46% 36%, #07070800 30%, #070708C7 100%); }
 .hero nav { position: absolute; z-index: 2; top: 14px; right: var(--edge); display: flex; gap: 28px; }
 .hero nav a, .links a { display: inline-flex; align-items: center; min-height: 44px; }
 .hero nav a { text-decoration: none; font-weight: 600; } .hero nav a:hover { text-decoration: underline; }
@@ -36,7 +39,8 @@ section { padding: 0; }
 .work ul { display: grid; grid-template-columns: repeat(6, 1fr); gap: 48px 24px; }
 .work li { grid-column: span 2; }
 .work li:nth-child(-n+2) { grid-column: span 3; }
-.work img { width: 100%; border: 1px solid var(--line); transition: transform .2s; }
+.work img { width: 100%; border: 1px solid var(--line); filter: brightness(.72) saturate(.9); transition: transform .2s, filter .2s; }
+.work li:hover img, .work a:focus-visible img { filter: none; }
 .work li:nth-child(odd):hover img { transform: rotate(-1.5deg) scale(1.02); }
 .work li:nth-child(even):hover img { transform: rotate(1.5deg) scale(1.02); }
 .work h3 { font: 1.7rem/1.1 Anton, Impact, sans-serif; text-transform: uppercase; margin: 18px 0 6px; }
@@ -56,12 +60,12 @@ section { padding: 0; }
 ol { counter-reset: n; }
 ol li { counter-increment: n; display: grid; grid-template-columns: 52px 1fr; }
 ol li::before { content: counter(n); grid-row: span 2; font: 2.6rem/1 Anton, Impact, sans-serif; color: var(--orange); }
-blockquote { background: var(--orange); color: var(--black); padding: 64px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+blockquote { background: linear-gradient(160deg, #8A2300, #220902 85%); color: var(--white); padding: 64px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
 blockquote p { font: clamp(2.2rem, 3.6vw, 3.4rem)/1.08 Anton, Impact, sans-serif; text-transform: uppercase; }
 blockquote .hand { font-size: 3rem; transform: rotate(-6deg); transform-origin: left; }
 
 .contact { padding: clamp(64px, 8vw, 112px) var(--edge); display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px 64px; align-items: center; }
-.contact h2 { font-size: clamp(4.6rem, 17vw, 15rem); color: var(--orange); margin: 0; line-height: .95; }
+.contact h2 { font-size: clamp(4.6rem, 17vw, 15rem); margin: 0; line-height: 1.05; color: #0000; background: linear-gradient(#D93A00, #9E2700 45%, #2A0B02 96%); -webkit-background-clip: text; background-clip: text; }
 .contact div { display: grid; gap: 18px; justify-items: start; }
 .links { display: flex; flex-wrap: wrap; gap: 0 24px; }
 
@@ -75,7 +79,7 @@ blockquote .hand { font-size: 3rem; transform: rotate(-6deg); transform-origin: 
   .hero { height: auto; min-height: 0; padding-top: min(108vw, 620px); }
   .giant { top: 66px; height: min(52vw, 300px); }
   .me { height: min(104vw, 600px); top: min(12vw, 60px); bottom: auto; margin-top: 24px; }
-  .hero::after { inset: min(64vw, 380px) 0 auto; height: min(68vw, 330px); background: linear-gradient(#0B0B0E00, var(--black) 72%); }
+  .hero::after { inset: min(64vw, 380px) 0 auto; height: min(68vw, 330px); background: linear-gradient(#07070800, var(--black) 72%); }
   .hero nav { gap: 18px; }
   .hello { top: 22px; font-size: 1.9rem; }
   .intro, .facts { position: relative; inset: auto; width: auto; margin-inline: 20px; }
@@ -89,3 +93,4 @@ blockquote .hand { font-size: 3rem; transform: rotate(-6deg); transform-origin: 
   .facts dd { font-size: .875rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (hover: none) { .work img { filter: brightness(.88); } }
