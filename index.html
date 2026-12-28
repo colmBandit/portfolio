@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Malcolm Mmari, backend engineer</title>
-  <meta name="description" content="Malcolm Mmari is a backend engineer in Nairobi, building software people can trust with their documents and agreements." />
-  <meta name="theme-color" content="#50555F" />
+  <meta name="description" content="Malcolm Mmari is a backend engineer in Nairobi. See what he has built: Filtern, Kubali, SkyLog, InApply and Mal-X." />
+  <meta name="theme-color" content="#0B0B0E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Schibsted+Grotesk:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -18,50 +18,84 @@
     <a href="#path">Path</a>
     <a href="#contact">Contact</a>
   </nav>
-  <img src="images/malcolm.jpg" width="1254" height="1254" alt="Malcolm Mmari in a black shirt, looking straight at the camera" fetchpriority="high" />
-  <div>
-    <h1>Malcolm Mmari</h1>
-    <p>Backend engineer in Nairobi. I choose carefully, and I write down why.</p>
+  <p class="hand hello">Habari, I'm</p>
+  <svg class="giant" viewBox="0 25 700 177" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="200" textLength="700" lengthAdjust="spacingAndGlyphs">MALCOLM</text></svg>
+  <img class="me" src="images/malcolm.webp" width="1254" height="1254" alt="Malcolm Mmari in a black shirt, looking straight at the camera" fetchpriority="high" />
+  <div class="intro">
+    <h1><span class="sr">Malcolm </span>Mmari</h1>
+    <p>Backend engineer in Nairobi. I build products people can trust with their documents, and I write down why they work the way they do.</p>
+    <a class="btn" href="#work">See what I've built</a>
   </div>
+  <dl class="facts">
+    <div><dt>5</dt><dd>products and sites on this page</dd></div>
+    <div><dt>250+</dt><dd>decisions written down for Filtern</dd></div>
+    <div><dt>431</dt><dd>end-to-end tests behind it</dd></div>
+  </dl>
 </header>
 
 <main>
-  <section>
-    <h2>How I think</h2>
+  <section class="work" id="work">
+    <h2>Things I've built</h2>
     <ul>
-      <li><h3>Some rules don't bend.</h3><p>In Filtern, nobody can approve their own work. Not even the owner.</p></li>
-      <li><h3>Every choice has a cost.</h3><p>I write the cost beside the reason, and what would change my mind.</p></li>
-      <li><h3>Less, until more is needed.</h3><p>No extra package, server or queue before something calls for it.</p></li>
+      <li>
+        <img src="images/filtern.webp" width="1120" height="630" alt="Filtern's home page, with a contract moving through review" />
+        <div><h3>Filtern</h3><p>Document control for teams. Every change is a new version, and nobody approves their own work.</p><p class="hand">getting ready to launch</p></div>
+      </li>
+      <li>
+        <img src="images/kubali.webp" width="1120" height="630" alt="Kubali's home page design, with a marked-up website proposal" />
+        <div><h3>Kubali</h3><p>Helps freelancers agree on a contract, then get paid what it says.</p><p class="hand">Swahili for “agree”, in development</p></div>
+      </li>
+      <li>
+        <a href="https://github.com/colmBandit/Skylog"><img src="images/skylog.webp" width="1120" height="630" alt="SkyLog's home page, with a sample flight log" />
+        <h3>SkyLog</h3></a><p>A flight logbook for pilots, with stats, maps and PDF export.</p>
+      </li>
+      <li>
+        <a href="https://github.com/colmBandit/InApply"><img src="images/inapply.webp" width="1120" height="630" alt="InApply's home page" />
+        <h3>InApply</h3></a><p>Upload a CV, and it finds jobs that match your skills.</p>
+      </li>
+      <li>
+        <a href="https://github.com/colmBandit/MAL_website"><img src="images/malx.webp" width="1080" height="608" alt="The Mal-X website, which says: We build software. We build progress." />
+        <h3>Mal-X</h3></a><p>The website of my own software studio.</p>
+      </li>
     </ul>
   </section>
 
-  <section id="work">
-    <h2>Work</h2>
-    <ul>
-      <li><h3>Filtern</h3><p>Document control for teams. Every change is a new version, and nothing is overwritten. Getting ready to launch.</p></li>
-      <li><h3>Kubali</h3><p>Helps freelancers agree on a contract, then get paid what it says. In development.</p></li>
-      <li><h3><a href="https://github.com/colmBandit/Skylog">SkyLog</a></h3><p>A flight logbook that tells pilots whether they're still current.</p></li>
-      <li><h3>Tribe &amp; Trails</h3><p>The website of a safari operator in Arusha.</p></li>
-    </ul>
-  </section>
+  <div class="trio" id="path">
+    <section>
+      <h2>Path</h2>
+      <ul>
+        <li><h3>GGL Technologies</h3><p>Backend developer, Oct 2025 to now<br />Software intern, May to Aug 2025</p></li>
+        <li><h3>Mal-X Technologies</h3><p>Founder, 2025 to now</p></li>
+        <li><h3>USIU-Africa</h3><p>BSc Applied Computer Technology, 2025</p></li>
+      </ul>
+      <h2 class="next">Tools</h2>
+      <p class="tools"><span>TypeScript</span> <span>Node.js</span> <span>NestJS</span> <span>Express</span> <span>PostgreSQL</span> <span>Prisma</span> <span>MongoDB</span> <span>Angular</span> <span>React</span></p>
+    </section>
+    <section>
+      <h2>How I work</h2>
+      <ol>
+        <li><h3>Plan it</h3><p>One small piece at a time, with a clear finish line.</p></li>
+        <li><h3>Write down why</h3><p>The reason, the cost, and what would change my mind.</p></li>
+        <li><h3>Build it light</h3><p>Nothing extra until something needs it.</p></li>
+        <li><h3>Try to break it</h3><p>Tests cover the ways it can fail, too.</p></li>
+      </ol>
+    </section>
+    <blockquote>
+      <p>Build first, refine continuously.</p>
+      <footer class="hand">Malcolm</footer>
+    </blockquote>
+  </div>
 
-  <section id="path">
-    <h2>Path</h2>
-    <ul>
-      <li><h3>GGL Technologies</h3><p>Backend developer since October 2025. I joined as an intern that May.</p></li>
-      <li><h3>Mal-X Technologies</h3><p>Founder. My own software studio, since 2025.</p></li>
-      <li><h3>USIU-Africa</h3><p>BSc Applied Computer Technology, 2025.</p></li>
-    </ul>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
+  <section class="contact" id="contact">
+    <h2>Twende!</h2>
     <div>
-      <p class="big">Open to backend roles and contracts, in Nairobi or remote.</p>
+      <p class="hand">That's “let's go” in Swahili.</p>
+      <p>I'm open to backend roles and contracts, in Nairobi or remote.</p>
       <a class="btn" href="mailto:malcolmhnr@gmail.com">malcolmhnr@gmail.com</a>
-      <p class="links"><a href="https://wa.me/254710628802">WhatsApp</a> <a href="https://github.com/colmBandit">GitHub</a> <a href="https://www.linkedin.com/in/malcolm-mmari-7346032a9/">LinkedIn</a></p>
+      <p class="links"><a href="https://wa.me/254710628802">WhatsApp</a> <a href="https://github.com/colmBandit">GitHub</a> <a href="https://www.linkedin.com/in/malcolm-mmari-7346032a9/">LinkedIn</a> <a href="https://www.instagram.com/malxtechnologies/">Instagram</a></p>
     </div>
   </section>
 </main>
+<script src="main.js"></script>
 </body>
 </html>
