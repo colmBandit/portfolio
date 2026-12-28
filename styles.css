@@ -116,6 +116,36 @@ blockquote p { font: clamp(2rem, 2.9vw, 2.4rem)/1.12 Anton, Impact, sans-serif; 
 .contact a { display: flex; align-items: center; gap: 14px; min-height: 48px; text-decoration: none; }
 .contact a:hover { text-decoration: underline; text-underline-offset: .25em; } .contact svg { color: var(--gold); }
 
+/* Project story pages */
+.story-top { position: relative; overflow: hidden; padding-bottom: 72px; background: radial-gradient(ellipse 62% 70% at 60% 40%, #3E0B16, #0A060700); }
+.story-top .giant { position: static; display: block; width: calc(100% - 2 * var(--edge)); height: clamp(150px, 25vw, 330px); margin: 16px var(--edge) 0; }
+.story-top .shot { position: relative; width: min(66%, 820px); margin: clamp(-150px, -10vw, -56px) var(--edge) 0 auto; border-radius: 18px; box-shadow: 0 24px 60px #000A; }
+.lead { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px 72px; align-items: end; padding: 56px var(--edge) 0; }
+.lead h1 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); }
+.lead p { max-width: 36em; margin-top: 18px; font-size: 1.15rem; }
+.lead dl div { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-top: 1px solid #4A2A30; }
+.lead dt { color: var(--soft); } .lead dd { text-align: right; font-weight: 600; color: var(--gold); }
+.choices { padding: 88px var(--edge); }
+.choices > h2, .fix h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); margin-bottom: 40px; }
+.choices li { display: grid; grid-template-columns: 6rem 1.25fr 1fr; gap: 16px 40px; padding: 36px 0; border-top: 1px solid #5A2A33; }
+.choices b { font: 400 5.6rem/.9 Anton, Impact, sans-serif; color: var(--wine); }
+.choices h3, .where h3 { font: 400 2rem/1.12 Anton, Impact, sans-serif; text-transform: uppercase; margin-bottom: 12px; }
+.choices p { max-width: 34em; }
+.cost { align-self: end; } .cost strong { display: block; color: var(--gold); }
+.fix { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; align-items: center; padding: 88px var(--edge); background: radial-gradient(circle at 88% 10%, #A3142B99, #0000 55%), linear-gradient(165deg, #6E0E1E, #22060C); }
+.fix h2 { margin-bottom: 20px; } .fix p + p { margin-top: 14px; }
+.try { background: #14080BE0; border-radius: 18px; padding: clamp(22px, 3vw, 40px); }
+.try h3 { font-size: 1.3rem; margin-bottom: 18px; }
+.try button { display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; width: 100%; min-height: 56px; align-items: center; padding: 10px 18px; margin-top: 10px; border: 1px solid #7A4A53; border-radius: 10px; background: none; color: var(--white); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.try button span { font-weight: 400; color: #C9B4B7; }
+.try button:hover, .try button[aria-pressed=true] { border-color: var(--gold); background: #3A0F19; }
+.try output { display: block; min-height: 4.8em; margin-top: 20px; } .try output strong { display: block; font-size: 1.15rem; }
+.no strong { color: #F07A8A; } .yes strong { color: var(--gold); }
+.where { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; padding: 88px var(--edge) 24px; }
+.where li { padding: 10px 0; border-top: 1px solid var(--line); }
+.onward { display: flex; flex-wrap: wrap; gap: 14px; padding: 40px var(--edge) 96px; }
+.onward .go { background: var(--wine); border-color: var(--wine); } .onward .go:hover { background: #A3142B; }
+
 @media (max-width: 1080px) {
   .slides { --w: 72vw; }
 }
@@ -147,6 +177,12 @@ blockquote p { font: clamp(2rem, 2.9vw, 2.4rem)/1.12 Anton, Impact, sans-serif; 
   .about, .duo, .contact { grid-template-columns: minmax(0, 1fr); }
   .duo section { padding: 52px 20px 52px 0; }
   blockquote { margin-left: calc(var(--edge) * -1); padding-inline: var(--edge); }
+}
+@media (max-width: 760px) {
+  .story-top .shot { width: calc(100% - 2 * var(--edge)); margin-top: -44px; border-radius: 12px; }
+  .lead, .fix, .where { grid-template-columns: minmax(0, 1fr); }
+  .choices li { grid-template-columns: 3.4rem 1fr; }
+  .choices b { font-size: 3.6rem; } .cost { grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media (max-width: 360px) { .top .hand { font-size: 1.6rem; padding-top: 14px; } .top nav { gap: 9px; font-size: .85rem; } }
