@@ -19,15 +19,14 @@
 
 <header class="hero">
   <div class="top">
-    <p>Backend engineer<br />Nairobi, Kenya</p>
+    <p class="hand">Hello, I'm</p>
     <nav aria-label="Primary"><a href="#work">Projects</a> <a href="#path">Path</a> <a href="#contact">Contact</a></nav>
   </div>
-  <svg class="giant" viewBox="0 25 900 177" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A3142B"/><stop offset=".5" stop-color="#6E0E1E"/><stop offset="1" stop-color="#1C0509"/></linearGradient></defs><text x="0" y="200" textLength="900" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text></svg>
+  <svg class="giant" viewBox="0 25 700 177" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A3142B"/><stop offset=".5" stop-color="#6E0E1E"/><stop offset="1" stop-color="#1C0509"/></linearGradient></defs><text x="0" y="200" textLength="700" lengthAdjust="spacingAndGlyphs">MALCOLM</text></svg>
   <img class="me" src="images/malcolm.webp" width="1254" height="1254" alt="Malcolm Mmari in a black shirt, looking straight at the camera" fetchpriority="high" />
   <div class="intro">
-    <p class="hand">Hello, I'm</p>
-    <h1>Malcolm Mmari</h1>
-    <p class="kind">Backend engineer</p>
+    <h1><span class="sr">Malcolm </span>Mmari</h1>
+    <p class="kind">Backend engineer in Nairobi</p>
     <p>I build products people can trust with their documents, and I write down why they work the way they do.</p>
     <p class="open"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/></svg> Open to roles and contracts</p>
   </div>
@@ -45,31 +44,43 @@
       <p class="ghost" aria-hidden="true"></p>
       <ul class="slides" tabindex="0" aria-label="Projects, scroll sideways">
         <li data-name="Kubali">
-          <img src="images/kubali.webp" width="1120" height="630" alt="Kubali's home page design, with a marked-up website proposal" />
+          <div class="card">
+            <img src="images/kubali.webp" width="1120" height="630" alt="Kubali's home page design, with a marked-up website proposal" />
+            <div class="back" id="back-kubali" hidden><h4>The AI only suggests</h4><dl><div><dt>Why</dt><dd>A wrong edit in a contract costs money, so the owner sees and chooses every change.</dd></div><div><dt>What it cost</dt><dd>More clicks, and no “accept all” button.</dd></div></dl></div>
+          </div>
           <div class="about">
             <div><h3>Kubali</h3><p class="kind">Contracts for freelancers</p></div>
-            <div><p>Agree on a contract, then get paid what it says.</p><ul><li>AI suggests, you decide</li><li>Code checks every sum</li><li>Approval locks one version</li></ul><p class="status">In development</p></div>
+            <div><p>Agree on a contract, then get paid what it says.</p><ul><li>Finds every clause a change affects</li><li>Code checks every sum</li><li>Approval locks one version</li></ul><p class="acts"><button class="turn" type="button" aria-expanded="false" aria-controls="back-kubali" data-label="Why I built it this way" hidden>Why I built it this way</button> <span class="status">In development</span></p></div>
           </div>
         </li>
         <li data-name="Filtern">
-          <img src="images/filtern.webp" width="1120" height="630" alt="Filtern's home page, with a contract moving through review" />
+          <div class="card">
+            <img src="images/filtern.webp" width="1120" height="630" alt="Filtern's home page, with a contract moving through review" />
+            <div class="back" id="back-filtern" hidden><h4>Nobody approves their own work</h4><dl><div><dt>Why</dt><dd>An approval only means something if someone else checked. A warning on the screen can be clicked past, so the rule lives in the backend.</dd></div><div><dt>What it cost</dt><dd>It always takes a second person.</dd></div></dl></div>
+          </div>
           <div class="about">
             <div><h3>Filtern</h3><p class="kind">Document control for teams</p></div>
-            <div><p>Every document has a history you can trust: who changed it, who checked it, and which version counts.</p><ul><li>Every change is a new version</li><li>Nobody approves their own work</li><li>Every action is recorded</li></ul><p class="status">Getting ready to launch</p></div>
+            <div><p>Every document has a history you can trust: who changed it, who checked it, and which version counts.</p><ul><li>Every change is a new version</li><li>Review is built in</li><li>Every action is recorded</li></ul><p class="acts"><button class="turn" type="button" aria-expanded="false" aria-controls="back-filtern" data-label="Why I built it this way" hidden>Why I built it this way</button> <span class="status">Getting ready to launch</span></p></div>
           </div>
         </li>
         <li data-name="SkyLog">
-          <img src="images/skylog.webp" width="1120" height="630" alt="SkyLog's home page, with a sample flight log" />
+          <div class="card">
+            <img src="images/skylog.webp" width="1120" height="630" alt="SkyLog's home page, with a sample flight log" />
+            <div class="back" id="back-skylog" hidden><h4>Where it started</h4><dl><div><dt>What it was</dt><dd>My first official school project.</dd></div><div><dt>What it taught me</dt><dd>It introduced me to software engineering.</dd></div></dl></div>
+          </div>
           <div class="about">
             <div><h3>SkyLog</h3><p class="kind">Flight logbook</p></div>
-            <div><p>Pilots log their flights and see whether they are still current.</p><ul><li>Hours and landings</li><li>Routes on a map</li><li>PDF and CSV export</li></ul><a class="more" href="https://github.com/colmBandit/Skylog">See the code <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+            <div><p>Pilots log their flights and see whether they are still current.</p><ul><li>Hours and landings</li><li>Routes on a map</li><li>PDF and CSV export</li></ul><p class="acts"><button class="turn" type="button" aria-expanded="false" aria-controls="back-skylog" data-label="What it taught me" hidden>What it taught me</button> <a class="more" href="https://github.com/colmBandit/Skylog">See the code <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></p></div>
           </div>
         </li>
         <li data-name="InApply">
-          <img src="images/inapply.webp" width="1120" height="630" alt="InApply's home page" />
+          <div class="card">
+            <img src="images/inapply.webp" width="1120" height="630" alt="InApply's home page" />
+            <div class="back" id="back-inapply" hidden><h4>Write everything down</h4><dl><div><dt>What it was</dt><dd>My second project.</dd></div><div><dt>What it taught me</dt><dd>To document what I did and why, both for technical people and for people who aren't tech-savvy.</dd></div></dl></div>
+          </div>
           <div class="about">
             <div><h3>InApply</h3><p class="kind">Job matching</p></div>
-            <div><p>Upload a CV, and it finds jobs that match your skills.</p><ul><li>Reads your CV</li><li>Suggests matching jobs</li><li>Tracks applications</li></ul><a class="more" href="https://github.com/colmBandit/InApply">See the code <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+            <div><p>Upload a CV, and it finds jobs that match your skills.</p><ul><li>Reads your CV</li><li>Suggests matching jobs</li><li>Tracks applications</li></ul><p class="acts"><button class="turn" type="button" aria-expanded="false" aria-controls="back-inapply" data-label="What it taught me" hidden>What it taught me</button> <a class="more" href="https://github.com/colmBandit/InApply">See the code <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></p></div>
           </div>
         </li>
       </ul>
@@ -78,6 +89,20 @@
       <button type="button" id="prev"><span aria-hidden="true">‹</span> <b></b></button>
       <p class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
       <button type="button" id="next"><b></b> <span aria-hidden="true">›</span></button>
+    </div>
+  </section>
+
+  <section class="deal" id="try" hidden>
+    <div>
+      <h2>Try to break this deal</h2>
+      <p>A client wants a bigger deposit. Change one number, forget the other, and they're asked for more than the price. Kubali exists to catch that.</p>
+    </div>
+    <div class="paper">
+      <p>The price is <b>KSh 200,000</b>. The client pays a deposit of <b id="dep-text"></b> before work starts, and the remaining <b id="fin-text"></b> on delivery.</p>
+      <label for="dep">Move the deposit <output id="dep-out" for="dep"></output></label>
+      <input id="dep" type="range" min="10" max="90" step="5" value="50" />
+      <p id="verdict" aria-live="polite"></p>
+      <p class="acts"><button id="use" type="button"></button> <button id="approve" type="button">Approve the deal</button></p>
     </div>
   </section>
 
@@ -97,7 +122,6 @@
     </section>
     <blockquote>
       <p>Build first, refine continuously.</p>
-      <footer class="hand">Malcolm</footer>
     </blockquote>
   </div>
 
@@ -112,7 +136,6 @@
       <li><a href="https://github.com/colmBandit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg> GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/malcolm-mmari-7346032a9/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 7.500v.1M12 16v-5M12 13c0-2.500 4-2.800 4 0v3"/></svg> LinkedIn</a></li>
     </ul>
-    <div class="laptop" aria-hidden="true"><img src="images/screen.webp" width="1120" height="700" alt="" /></div>
   </section>
 </main>
 <script src="main.js"></script>
