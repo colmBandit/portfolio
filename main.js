@@ -63,6 +63,10 @@
   slides.forEach((s, n) => s.addEventListener('click', e => {
     if (n !== now) { e.preventDefault(); go(n); }
   }));
+  // A project named under a skill brings that project to the middle
+  document.querySelectorAll('[data-project]').forEach(a => a.addEventListener('click', () =>
+    go(slides.findIndex(s => s.dataset.name === a.dataset.project))));
+
   // Start on the second project, so there is one on each side. Whenever the row
   // changes width, the same project goes back to the middle.
   let width = 0;
@@ -73,36 +77,4 @@
   }).observe(row);
   go(1, 'instant');
   update();
-}
-
-{
-  // The deal: moving the deposit leaves the final payment behind until someone fixes it
-  const $ = id => document.getElementById(id);
-  const PRICE = 200000;
-  let dep = 50, fin = 60, approved = false;
-  const words = pct => `${pct}% (KSh ${(PRICE * pct / 100).toLocaleString('en-US')})`;
-
-  const draw = () => {
-    const total = dep + fin, ok = total === 100;
-    for (const [id, pct, was] of [['dep-text', dep, 40], ['fin-text', fin, 60]]) {
-      $(id).textContent = words(pct);
-      $(id).classList.toggle('new', pct !== was);
-    }
-    $('dep-out').textContent = `${dep}%`;
-    $('verdict').classList.toggle('bad', !ok);
-    $('verdict').textContent = approved ? 'Approved. Change anything now, and it needs a new approval.'
-      : ok ? 'The payments add up to 100%. This deal holds.'
-      : `The payments add up to ${total}%, so this deal can't be approved.`;
-    $('use').hidden = ok;
-    $('use').textContent = `Make the final payment ${100 - dep}%`;
-    $('approve').hidden = approved;
-    $('approve').setAttribute('aria-disabled', !ok);
-  };
-
-  $('dep').value = dep;
-  $('dep').addEventListener('input', e => { dep = Number(e.target.value); approved = false; draw(); });
-  $('use').addEventListener('click', () => { fin = 100 - dep; draw(); $('approve').focus(); });
-  $('approve').addEventListener('click', () => { if (dep + fin === 100) { approved = true; draw(); } });
-  $('try').hidden = false;
-  draw();
 }
