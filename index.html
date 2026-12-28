@@ -4,212 +4,64 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Malcolm Mmari, backend engineer</title>
-  <meta name="description" content="Malcolm Mmari is a backend engineer in Nairobi. This site is built from the decisions behind the work: what was chosen, why, and what it cost." />
-  <meta name="theme-color" content="#0B0B0E" />
+  <meta name="description" content="Malcolm Mmari is a backend engineer in Nairobi, building software people can trust with their documents and agreements." />
+  <meta name="theme-color" content="#50555F" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="nav band">
-  <a class="name" href="#top">Malcolm Mmari</a>
+<header class="hero">
   <nav aria-label="Primary">
-    <a href="#decisions">Decisions</a>
     <a href="#work">Work</a>
     <a href="#path">Path</a>
     <a href="#contact">Contact</a>
   </nav>
+  <img src="images/malcolm.jpg" width="1254" height="1254" alt="Malcolm Mmari in a black shirt, looking straight at the camera" fetchpriority="high" />
+  <div>
+    <h1>Malcolm Mmari</h1>
+    <p>Backend engineer in Nairobi. I choose carefully, and I write down why.</p>
+  </div>
 </header>
 
-<main id="main">
-  <section class="hero band" id="top">
-    <img src="images/portrait.jpg" width="1000" height="1500" alt="Black-and-white portrait of Malcolm Mmari, half his face in shadow" fetchpriority="high" />
-    <div>
-      <h1>I write down why.</h1>
-      <p class="lede">I'm Malcolm, a backend engineer in Nairobi. When I make a real choice in a project, I record what I chose, why, what it costs, and what would change my mind.</p>
-      <p>This site is made from those records.</p>
-      <p class="row"><a class="btn" href="#decisions">Read the decisions</a> <a class="plain" href="#contact">Get in touch</a></p>
-    </div>
-  </section>
-
-  <section class="log band light" id="decisions">
-    <div class="head">
-      <h2>Seven choices, and what they cost</h2>
-      <p>All from two products I'm building: Filtern, which controls documents for teams, and Kubali, which helps freelancers agree on contracts.</p>
-    </div>
-
-    <details name="log" open>
-      <summary><span>The AI only suggests</span><small>Kubali</small></summary>
-      <dl>
-        <div><dt>Why</dt><dd>A wrong edit in a contract costs money. The owner must see and choose every change.</dd></div>
-        <div><dt>What it costs</dt><dd>More clicks, and no “accept all” button.</dd></div>
-        <div><dt>What would change it</dt><dd>Nothing. This is one of the rules that never change.</dd></div>
-      </dl>
-    </details>
-    <details name="log">
-      <summary><span>Nobody approves their own work, not even the owner</span><small>Filtern</small></summary>
-      <dl>
-        <div><dt>Why</dt><dd>An approval means someone other than the author checked. A warning on the screen can be clicked through, and a rule on the screen can be skipped by calling the API. So the rule lives in the backend.</dd></div>
-        <div><dt>What it costs</dt><dd>A second person, every time. To keep it light, that person can approve and publish in one click.</dd></div>
-        <div><dt>What would change it</dt><dd>Nothing. Emergency access lets an administrator reach a document, never sign it off.</dd></div>
-      </dl>
-    </details>
-    <details name="log">
-      <summary><span>Someone else's document is “not found”, never “forbidden”</span><small>Filtern</small></summary>
-      <dl>
-        <div><dt>Why</dt><dd>“Forbidden” says the thing exists. A guessed ID would then confirm that another company's data is there.</dd></div>
-        <div><dt>How I know it holds</dt><dd>Tests compare the two answers, a hidden document and one that never existed, byte for byte.</dd></div>
-        <div><dt>Where it stops</dt><dd>Inside your own organization you still get a clear “you need this permission”.</dd></div>
-      </dl>
-    </details>
-    <details name="log">
-      <summary><span>Kubali never touches the money</span><small>Kubali</small></summary>
-      <dl>
-        <div><dt>Why</dt><dd>Holding money brings licensing, risk and other people's trust. A licensed company already does it.</dd></div>
-        <div><dt>What it costs</dt><dd>Kubali depends on that company's fees, limits and approval.</dd></div>
-        <div><dt>What would change it</dt><dd>Nothing for the rule. A new payment law could still change what's needed around it.</dd></div>
-      </dl>
-    </details>
-    <details name="log">
-      <summary><span>No queue until something needs one</span><small>Kubali</small></summary>
-      <dl>
-        <div><dt>Why</dt><dd>The target is an answer in 30 seconds, and the host allows 300. The owner can simply wait.</dd></div>
-        <div><dt>What it costs</dt><dd>If the server stops halfway, that attempt is lost. The browser still has what was typed.</dd></div>
-        <div><dt>What would change it</dt><dd>Answers that often take longer than 30 seconds.</dd></div>
-      </dl>
-    </details>
-    <details name="log">
-      <summary><span>As few packages as possible</span><small>Kubali</small></summary>
-      <dl>
-        <div><dt>Why</dt><dd>Less to learn, less to update, and less to send to the browser.</dd></div>
-        <div><dt>What it costs</dt><dd>A few things are written by hand.</dd></div>
-        <div><dt>What would change it</dt><dd>A part that takes days to write, when a small, well-kept package already does it.</dd></div>
-      </dl>
-    </details>
-    <details name="log">
-      <summary><span>Rebuild a working app in tools I'd never used</span><small>Filtern</small></summary>
-      <dl>
-        <div><dt>Why</dt><dd>The Express and SvelteKit version had taught me what it could. I wanted to learn a stack with firm opinions, so I moved to NestJS and Angular.</dd></div>
-        <div><dt>What it costs</dt><dd>More boilerplate and a slower start. I accepted that, because the structure was the point.</dd></div>
-        <div><dt>How I kept it safe</dt><dd>Same repository, same API, backend first. The old version stays tagged.</dd></div>
-      </dl>
-    </details>
-  </section>
-
-  <section class="demo band" id="try">
-    <div class="head">
-      <h2>One small change, 110% of the price</h2>
-      <p>A client asks for a bigger deposit. You change that line and miss the other one. Kubali exists because of this mistake. Move the deposit and try to approve it.</p>
-    </div>
-    <div class="kubali">
-      <div class="paper">
-        <p><b>Price</b>The full price is KSh 200,000.</p>
-        <p><b>Deposit</b>The client pays a deposit of <mark id="dep-text"></mark> before work starts.</p>
-        <p><b>Final payment</b>The remaining <mark id="fin-text"></mark> is due on delivery.</p>
-      </div>
-      <div class="controls">
-        <label for="dep">Deposit <output id="dep-out" for="dep"></output></label>
-        <input id="dep" type="range" min="10" max="90" step="5" value="50" />
-        <div class="bar" aria-hidden="true"><i id="bar-dep"></i><i id="bar-fin"></i><span></span></div>
-        <p class="limit" aria-hidden="true">Agreed price</p>
-        <p id="verdict" aria-live="polite"></p>
-        <div class="row">
-          <button id="use" type="button"></button>
-          <button id="approve" type="button">Approve this version</button>
-        </div>
-        <p id="stamp" aria-live="polite"></p>
-      </div>
-    </div>
-    <p class="note">A small copy of the idea, with a sample contract. The rule is the real one: AI may suggest the wording, but code checks the sums, and an approval belongs to one exact text.</p>
-  </section>
-
-  <section class="wrong band light" id="wrong">
-    <div class="head">
-      <h2>Where I got it wrong</h2>
-      <p>I add the correction and leave the old entry where it was. The reasoning is worth more with the mistake attached.</p>
-    </div>
-    <ol>
-      <li><del>The app's address, typed into the code</del>
-        <div><h3>Every setting lives outside the code</h3><p>SkyLog had its local address written into five files, so it could only ever talk to my own machine. I fixed that, and Filtern was built with nothing hardcoded.</p></div></li>
-      <li><del>Turning off a share link deletes it</del>
-        <div><h3>Turning off a link keeps the record</h3><p>Deleting it lost the history: a manager couldn't see what had been shared and stopped. Now the link stays, marked with when and by whom, and refuses to open.</p></div></li>
-      <li><del>A guest's account expires</del>
-        <div><h3>A guest's membership expires</h3><p>When the date passed, guests couldn't sign in at all, not even to their own private space. The date was on the wrong thing.</p></div></li>
-      <li><del>Darken the orange until it's readable</del>
-        <div><h3>Use the orange where it works at full strength</h3><p>Each darker shade passed the contrast check and none of them looked like the orange. So I changed where it goes and left the colour alone. This site follows the same rule.</p></div></li>
-    </ol>
-  </section>
-
-  <section class="work" id="work">
-    <article class="filtern band">
-      <div>
-        <img src="images/filtern.svg" width="580" height="150" alt="Filtern" />
-        <h2>Every change is a new version, and nothing is overwritten</h2>
-        <p>Document control for teams: review before a document counts, sharing with people outside, a record of every action, and walls between organizations. AI features are optional and off by default.</p>
-        <p class="stack">NestJS, PostgreSQL, Prisma, Angular, Cloudflare R2</p>
-        <p class="state">Built and tested. Getting ready to launch.</p>
-      </div>
-      <ul class="versions" aria-label="Example of a document's history">
-        <li><b>Version 3</b><span>Approved by someone else</span></li>
-        <li><b>Version 2</b><span>Sent back: “wrong date in 4.2”</span></li>
-        <li><b>Version 1</b><span>Uploaded</span></li>
-      </ul>
-      <dl class="facts">
-        <div><dt>250+</dt><dd>entries in its decision log</dd></div>
-        <div><dt>431</dt><dd>end-to-end tests, run against a real database</dd></div>
-        <div><dt>60 s</dt><dd>before a download link expires</dd></div>
-      </dl>
-    </article>
-
-    <article class="kub band">
-      <img src="images/kubali.svg" width="108" height="104" alt="" />
-      <div>
-        <h2>Kubali</h2>
-        <p>Swahili for “accept” or “agree”. It helps freelancers and small agencies in Kenya agree on a contract, then get paid what it says.</p>
-        <p>The requirements, screens and core rules are done. Before I build any of the screens, ten interviews in January test whether the problem is real. If fewer than six people have had it, the idea changes.</p>
-        <p class="stack">TypeScript, Next.js, PostgreSQL</p>
-      </div>
-    </article>
-
-    <div class="more band">
-      <h2>Also built</h2>
-      <ul>
-        <li><h3><a href="https://github.com/colmBandit/Skylog">SkyLog</a></h3><p>A flight logbook for pilots. It works out whether you're still current from your logged landings, and exports to PDF.</p></li>
-        <li><h3><a href="https://github.com/colmBandit/InApply">InApply</a></h3><p>Reads a CV, finds the skills in it and matches them to jobs, using rules rather than a trained model.</p></li>
-        <li><h3>Tribe &amp; Trails Safaris</h3><p>A full website for a safari operator in Arusha, with Kilimanjaro routes and quotes over WhatsApp.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="path band light" id="path">
-    <img src="images/headshot.jpg" width="720" height="686" alt="Malcolm Mmari" />
-    <div>
-      <h2>An internship that turned into a job</h2>
-      <ol>
-        <li><span>Oct 2025 to now</span><div><h3>Backend developer, GGL Technologies</h3><p>Registration, login and password recovery, and one system that sends SMS, email, push and in-app notifications. I wrote the documentation other teams work from.</p></div></li>
-        <li><span>2025 to now</span><div><h3>Founder, Mal-X Technologies</h3><p>My software studio in Nairobi. Client work and our own products.</p></div></li>
-        <li><span>May to Aug 2025</span><div><h3>Software developer intern, GGL Technologies</h3><p>Worked on Fix It, a marketplace that connects people with home-service providers.</p></div></li>
-        <li><span>Jan to Apr 2025</span><div><h3>Volunteer, Mji wa Huruma Dispensary</h3><p>Registered patients and ran the front desk.</p></div></li>
-        <li><span>2019 to 2025</span><div><h3>BSc Applied Computer Technology, USIU-Africa</h3></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="contact band" id="contact">
-    <h2>Have a problem worth writing down?</h2>
-    <p>I'm open to backend roles, contracts and projects, in Nairobi or remote. It's <time data-clock>daytime</time> here, and I reply to every message.</p>
-    <p class="row"><a class="ink" href="mailto:malcolmhnr@gmail.com">malcolmhnr@gmail.com</a></p>
+<main>
+  <section>
+    <h2>How I think</h2>
     <ul>
-      <li><a href="https://wa.me/254710628802">WhatsApp</a></li>
-      <li><a href="https://github.com/colmBandit">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/malcolm-mmari-7346032a9/">LinkedIn</a></li>
-      <li><a href="https://www.instagram.com/malxtechnologies/">Instagram</a></li>
+      <li><h3>Some rules don't bend.</h3><p>In Filtern, nobody can approve their own work. Not even the owner.</p></li>
+      <li><h3>Every choice has a cost.</h3><p>I write the cost beside the reason, and what would change my mind.</p></li>
+      <li><h3>Less, until more is needed.</h3><p>No extra package, server or queue before something calls for it.</p></li>
     </ul>
   </section>
+
+  <section id="work">
+    <h2>Work</h2>
+    <ul>
+      <li><h3>Filtern</h3><p>Document control for teams. Every change is a new version, and nothing is overwritten. Getting ready to launch.</p></li>
+      <li><h3>Kubali</h3><p>Helps freelancers agree on a contract, then get paid what it says. In development.</p></li>
+      <li><h3><a href="https://github.com/colmBandit/Skylog">SkyLog</a></h3><p>A flight logbook that tells pilots whether they're still current.</p></li>
+      <li><h3>Tribe &amp; Trails</h3><p>The website of a safari operator in Arusha.</p></li>
+    </ul>
+  </section>
+
+  <section id="path">
+    <h2>Path</h2>
+    <ul>
+      <li><h3>GGL Technologies</h3><p>Backend developer since October 2025. I joined as an intern that May.</p></li>
+      <li><h3>Mal-X Technologies</h3><p>Founder. My own software studio, since 2025.</p></li>
+      <li><h3>USIU-Africa</h3><p>BSc Applied Computer Technology, 2025.</p></li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div>
+      <p class="big">Open to backend roles and contracts, in Nairobi or remote.</p>
+      <a class="btn" href="mailto:malcolmhnr@gmail.com">malcolmhnr@gmail.com</a>
+      <p class="links"><a href="https://wa.me/254710628802">WhatsApp</a> <a href="https://github.com/colmBandit">GitHub</a> <a href="https://www.linkedin.com/in/malcolm-mmari-7346032a9/">LinkedIn</a></p>
+    </div>
+  </section>
 </main>
-<script src="main.js"></script>
 </body>
 </html>
